@@ -1,0 +1,13 @@
+{
+  "datasets": [
+    {
+      "dataset": "big-ideas-glycemic-wearable_1.1.3",
+      "zip_sha256": "652d166a93d773b9cfb33668d0693ae8abf54d6b6b9384783c334228e4b4b41f",
+      "extracted_files": 131,
+      "extracted_gb": 36.646,
+      "sums_checked": 130,
+      "sums_bad": [],
+      "sums_missing": []
+    }
+  ]
+}

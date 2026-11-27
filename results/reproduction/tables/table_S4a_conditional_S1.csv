@@ -1,0 +1,15 @@
+scenario,model,method,level,stratum,band,n,coverage,width_mean
+s1,full,const,80,g0,<100,135,90.37,95.72
+s1,full,const,80,g0,100-140,567,82.72,95.84
+s1,full,const,80,g0,140-180,194,67.01,95.47
+s1,full,const,80,g0,>=180,68,66.18,86.01
+s1,full,const,80,group,T2D,281,67.62,93.28
+s1,full,const,80,group,healthy,332,85.84,96.58
+s1,full,const,80,group,prediabetes,351,82.91,95.04
+s1,full,input_person_K20,80,g0,<100,135,79.26,67.54
+s1,full,input_person_K20,80,g0,100-140,567,80.60,86.05
+s1,full,input_person_K20,80,g0,140-180,194,76.80,113.01
+s1,full,input_person_K20,80,g0,>=180,68,82.35,141.18
+s1,full,input_person_K20,80,group,T2D,281,74.38,104.67
+s1,full,input_person_K20,80,group,healthy,332,82.53,83.18
+s1,full,input_person_K20,80,group,prediabetes,351,81.48,92.31

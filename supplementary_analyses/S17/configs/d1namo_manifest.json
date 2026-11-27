@@ -1,0 +1,31 @@
+{
+  "source": "https://zenodo.org/records/5651217",
+  "license": "CC BY-SA 4.0",
+  "adaptation": "Selected original glucose.csv and food.csv files only. Bytes within each CSV preserved.",
+  "assets": [
+    {
+      "name": "diabetes_subset_pictures_tabular_only.zip",
+      "size": 43414,
+      "sha256": "a153fb91cd5faff9f11f8af69b3523f599ddaf330cfd1be6c91905f84592f337",
+      "original": "diabetes_subset_pictures-glucose-food-insulin.zip",
+      "original_metadata": {
+        "name": "diabetes_subset_pictures-glucose-food-insulin.zip",
+        "size": 251668618,
+        "sha256": "89db2ac2dc915929514bae3eae06dcff3e3870d21b5ff4531f80d09eadb7101d",
+        "upstream_checksum": "md5:104a2810050e2c6a6be698f683d862b5"
+      }
+    },
+    {
+      "name": "healthy_subset_pictures_tabular_only.zip",
+      "size": 22848,
+      "sha256": "480dff447f26ca42b88e025e2a7ce07183b9b71f1aa9324aeb87e8503b439d6e",
+      "original": "healthy_subset_pictures-glucose-food.zip",
+      "original_metadata": {
+        "name": "healthy_subset_pictures-glucose-food.zip",
+        "size": 477319345,
+        "sha256": "a58bf931b9ee059b968821773533444715d198d91e5db8f414d21e15e6fa82f5",
+        "upstream_checksum": "md5:bebecc987267c4fc6c6edadf9ee87a04"
+      }
+    }
+  ]
+}

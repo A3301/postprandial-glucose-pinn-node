@@ -1,0 +1,20 @@
+# Chronological validation plan (Online Resource 1, Section S18)
+
+English translation of the plan recorded with this analysis. The analysis was designed while the earlier results were known. The method, comparators and criteria were recorded in this file before its results were inspected.
+
+- **Question.** How does the hybrid ODE, using only information available at meal start and without excluding later meals, perform against the physics-free ODE with access to the same information and against a tuned CatBoost model that forecasts the 60-min value directly?
+- **Data.** The existing five person-level folds of CGMacros, and cold transfer to BIG IDEAs. Merging only at identical timestamps. Inputs: CGM history, meal composition and time, sex, and heart-rate information common to both datasets. Output: the CGM value observed at 60 min.
+- **Forecast origin.** The meal time rounded to the 5-min grid. The CGMacros observation phase is derived only from sensor records seen up to that time. Input eligibility uses only the known meal and the past signal. The presence of a later meal or of later targets is not an eligibility criterion. Forecasts without a 60-min reference are counted and excluded from the performance denominator.
+- **Training.** Both ODEs receive the same 37 CGM history readings and the raw event vector of the last four meals directly in the correction network. They share the original development-fold configuration and are trained with seeds 0, 1 and 2. The hybrid without physics losses is trained in BIG IDEAs as an additional ablation with the same structure and seeds. Context personalisation is off. CatBoost learns the 60-min target directly from the same source inputs: depth 4 and 6, learning rate 0.03, 0.066 and 0.10, at most 600 iterations, early stopping on inner validation. Settings are not selected on external persons. Carrying the last CGM value forward is the second reference.
+- **Measurement.** Primary comparison: hybrid minus CatBoost 60-min RMSE. Secondary: hybrid minus physics-free ODE. Window-weighted and equal-person-weighted effects with 95 % confidence intervals from a paired person bootstrap. Per-person differences, the number of persons improved and the subgroup with a later recorded meal are reported descriptively.
+- **Decision.** Secondary analysis of existing human data under an additional protocol. A statement of model superiority is made only together with the strong competitor, the target population, the target horizon and paired uncertainty.
+
+## ShanghaiT2DM check
+
+The asymmetry in direct CGM input on which the earlier secondary ShanghaiT2DM result rested is tested separately. The original Libre criterion and macro-complete windows are kept. The same three ODEs and CatBoost are trained on CGMacros Libre data with sex, age, BMI, past CGM and four meals. Every model receives 37 CGM values and the same meal history. The original S4 configuration and the same three seeds are used. Paired measures on the same persons are reported for the insulin-treated and non-insulin groups. The ShanghaiT2DM sessions keep the original retrospective selection rule.
+
+## Foundation-model reference
+
+Chronos-Bolt-Tiny, at the fixed version of its model card and with default weights, produces a 12-step-ahead median forecast from 37 CGM history values in CGMacros and BIG IDEAs. No meal or participant features are given. The RMSE of this zero-shot univariate reference on the same window denominator is reported separately. Because cohort membership in its training sources was not independently verified, this comparison is not an equal-input test.
+
+For BIG IDEAs, an LSTM is also run to represent the model class with the lowest external error in the original article. This model was added after the first new BIG IDEAs performance summary had been seen. Six combinations of architecture and learning rate are selected on the same CGMacros inner-validation persons. Three seeds forecast the 60-min target directly from the same 37 readings, four meals, heart rate and sex. BIG IDEAs is not used for tuning.

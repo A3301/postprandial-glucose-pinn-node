@@ -1,0 +1,14 @@
+{
+ "cgmacros_m0": {
+  "meals_merged": 1706,
+  "windows": 1706,
+  "eligible": 1341,
+  "excluded_future_meal_120": 251
+ },
+ "cgmacros_m60": {
+  "meals_merged": 1551,
+  "windows": 1551,
+  "eligible": 1338,
+  "excluded_future_meal_120": 93
+ }
+}

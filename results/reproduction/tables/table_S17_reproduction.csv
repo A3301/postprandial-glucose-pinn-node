@@ -1,0 +1,21 @@
+model,key,s1_pub,s1_rerun,s3_pub,s3_rerun,s4_pub,s4_rerun
+Proposed,full,40.924,40.515,31.924,31.370,36.012,35.919
+Physics-free neural ODE,neural_ode,40.919,40.455,32.728,31.784,38.121,37.415
+Context-modulated NODE,ctxmod,38.952,38.667,32.752,32.408,39.254,38.929
+CatBoost,catboost,37.639,37.639,28.493,28.493,37.028,37.028
+XGBoost,xgb,39.429,39.429,28.251,28.251,36.544,36.544
+LSTM,lstm,40.707,40.707,27.299,27.299,41.713,41.713
+TCN,tcn,39.701,39.701,29.951,29.951,,
+Transformer,transformer,39.844,39.844,28.501,28.501,,
+Physiology only,physio_pop,41.838,41.838,30.423,30.423,40.042,40.042
+Ridge (CGM only),ridge_cgm,41.289,41.289,30.986,30.986,38.754,38.754
+ARIMAX,arimax,42.555,42.555,34.343,34.343,,
+ARIMA,arima,54.629,54.629,37.149,37.149,,
+Persistence,persist,53.491,53.491,36.335,36.335,49.135,49.135
+Linear extrapolation,linear,64.692,64.692,50.673,50.673,53.932,53.932
+w/o physics losses,no_physloss,42.159,42.928,,,,
+w/o neural correction,no_corr,42.137,42.411,,,,
+w/o hypernetwork,no_hyper,41.279,40.802,,,,
+w/o static features,no_static,41.013,40.388,,,,
+w/o HR/activity,no_activity,41.074,39.644,,,,
+HbA1c-input sensitivity analysis,hba1c,39.637,40.468,,,,

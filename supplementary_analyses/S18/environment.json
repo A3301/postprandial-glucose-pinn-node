@@ -1,0 +1,12 @@
+{
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.14.1+cpu",
+  "pyarrow": "26.0.1",
+  "catboost": "1.2.10",
+  "python": "3.12.10",
+  "chronos_forecasting": "2.3.2",
+  "transformers": "4.57.6"
+}

@@ -1,0 +1,13 @@
+{
+  "datasets": [
+    {
+      "dataset": "cgmacros_1.0.0",
+      "zip_sha256": "2852de238b2f1ba92ec25e2b6f0dde5ab79916416e59ff15313d83600a5d0d08",
+      "extracted_files": 3510,
+      "extracted_gb": 1.358,
+      "sums_checked": 7,
+      "sums_bad": [],
+      "sums_missing": []
+    }
+  ]
+}

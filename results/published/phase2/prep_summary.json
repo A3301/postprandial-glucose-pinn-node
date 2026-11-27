@@ -1,0 +1,64 @@
+{
+ "cgmacros": {
+  "native_dexcom_readings": 126014,
+  "native_libre_readings": 44965,
+  "dexcom_blocks_resolved_pct": 99.78,
+  "libre_blocks_resolved_pct": 96.94,
+  "meals_raw": 1706,
+  "meals_qc_energy_mismatch": 44,
+  "meals_qc_extreme": 4,
+  "meals_fiber_gt_carbs": 33,
+  "meals_merged": 1609,
+  "merged_groups_with_2plus": 91,
+  "windows": 1609,
+  "eligible": 1338,
+  "excluded_future_meal_120": 154,
+  "excluded_qc": 45,
+  "excluded_history": 78,
+  "eligible_eval_days": 964,
+  "eligible_per_person_median": 31.0,
+  "eligible_by_group": {
+   "T2D": 393,
+   "healthy": 459,
+   "prediabetes": 486
+  },
+  "eligible_libre_t0": 451,
+  "folds": {
+   "T2D": {
+    "0": 2,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
+   },
+   "healthy": {
+    "0": 3,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
+   },
+   "prediabetes": {
+    "0": 4,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
+   }
+  }
+ },
+ "bigideas": {
+  "food_items": 1421,
+  "meals_qc_energy_mismatch": 19,
+  "meals_qc_extreme": 2,
+  "meals_merged": 651,
+  "windows": 651,
+  "eligible": 391,
+  "excluded_future_meal_120": 191,
+  "eligible_by_group": {
+   "healthy": 175,
+   "prediabetes": 216
+  },
+  "hr_missing_in_eligible_hist_pct": 19.26
+ }
+}

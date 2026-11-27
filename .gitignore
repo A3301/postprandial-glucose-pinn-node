@@ -1,0 +1,22 @@
+# Study data are never committed (see data/README.md)
+archives/
+data/*
+!data/README.md
+!data/dataset_citations.bib
+*.zip
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+results/preds/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+Thumbs.db
+desktop.ini
+manuscript/build/
+manuscript2/build/
