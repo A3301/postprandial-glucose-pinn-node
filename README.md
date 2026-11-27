@@ -4,7 +4,7 @@
 
 Code, configurations, frozen analysis plans, experiment log and aggregate results for the article
 
-> **Does physiology improve postprandial glucose forecasting? A physics-informed neural ODE versus tuned gradient boosting in three cohorts** (submitted to *Interdisciplinary Sciences: Computational Life Sciences*).
+> **Physiological priors in postprandial glucose forecasting: a leakage-controlled, three-cohort benchmark of a hypernetwork-personalised neural ODE against gradient boosting** (submitted to *Interdisciplinary Sciences: Computational Life Sciences*).
 
 The study compares a physics-informed neural ordinary differential equation (ODE) with hypernetwork personalisation against 13 methods, including tuned gradient boosting and a physics-free neural ODE, for post-meal glucose forecasting. Development used CGMacros; external evaluation used BIG IDEAs and ShanghaiT2DM. All negative results are reported.
 
