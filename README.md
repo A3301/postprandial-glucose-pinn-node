@@ -1,5 +1,7 @@
 # Postprandial glucose forecasting with a physics-informed neural ODE
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24588242.svg)](https://doi.org/10.5281/zenodo.24588242)
+
 Code, configurations, frozen analysis plans, experiment log and aggregate results for the article
 
 > **Does physiology improve postprandial glucose forecasting? A physics-informed neural ODE versus tuned gradient boosting in three cohorts** (submitted to *Interdisciplinary Sciences: Computational Life Sciences*).
@@ -51,4 +53,4 @@ The re-run of the reported models and the prediction-interval analyses are descr
 
 ## Citation
 
-See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
+Archived on Zenodo: version 1.0, https://doi.org/10.5281/zenodo.24588242 (all versions: https://doi.org/10.5281/zenodo.24588241). See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
