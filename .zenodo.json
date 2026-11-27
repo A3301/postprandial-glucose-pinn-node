@@ -5,17 +5,17 @@
   "description": "<p>Code, configurations, frozen analysis plans, experiment log and aggregate results for the article “Physiological priors in postprandial glucose forecasting: a leakage-controlled, three-cohort benchmark of a hypernetwork-personalised neural ODE against gradient boosting”. A physics-informed neural ordinary differential equation with hypernetwork personalisation is compared with 13 methods, including tuned gradient boosting and a physics-free neural ODE, on CGMacros, BIG IDEAs and ShanghaiT2DM, under a frozen analysis plan with person-level splits and leakage controls. The repository also contains the re-run of the reported models, the prediction-interval analyses and the code of the supplementary analyses. No study data are redistributed; see data/README.md for the original sources.</p>",
   "creators": [
     {
-      "name": "Yıldız, Ali",
+      "name": "Yildiz, Ali",
       "orcid": "0000-0003-3904-6017",
       "affiliation": "Mersin University"
     },
     {
-      "name": "Akdağlı, Ali",
+      "name": "Akdagli, Ali",
       "orcid": "0000-0003-3312-992X",
       "affiliation": "Mersin University"
     },
     {
-      "name": "Yanık, Hüseyin",
+      "name": "Yanik, Huseyin",
       "orcid": "0000-0002-4386-5536",
       "affiliation": "Mersin University"
     }

@@ -12,9 +12,9 @@ Version 1.2. The figures in `figures/paper` and their code match the submitted a
 
 ## Authors
 
-- Ali Yıldız (corresponding author), Department of Electrical and Electronics Engineering and AURALab, Mersin University, Mersin, Türkiye. ORCID [0000-0003-3904-6017](https://orcid.org/0000-0003-3904-6017)
-- Ali Akdağlı, Department of Electrical and Electronics Engineering and AURALab, Mersin University, Mersin, Türkiye. ORCID [0000-0003-3312-992X](https://orcid.org/0000-0003-3312-992X)
-- Hüseyin Yanık, Department of Computer Technology and Information Systems, Erdemli School of Applied Technology and Management, Mersin University, Mersin, Türkiye. ORCID [0000-0002-4386-5536](https://orcid.org/0000-0002-4386-5536)
+- Ali Yildiz, Department of Electrical and Electronics Engineering and AURALab, Mersin University, Mersin, Türkiye. ORCID [0000-0003-3904-6017](https://orcid.org/0000-0003-3904-6017)
+- Ali Akdagli (corresponding author), Department of Electrical and Electronics Engineering and AURALab, Mersin University, Mersin, Türkiye. ORCID [0000-0003-3312-992X](https://orcid.org/0000-0003-3312-992X)
+- Huseyin Yanik, Department of Computer Technology and Information Systems, Erdemli School of Applied Technology and Management, Mersin University, Mersin, Türkiye. ORCID [0000-0002-4386-5536](https://orcid.org/0000-0002-4386-5536)
 
 ## Contents
 
