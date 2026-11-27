@@ -8,7 +8,7 @@ Code, configurations, frozen analysis plans, experiment log and aggregate result
 
 The study compares a physics-informed neural ordinary differential equation (ODE) with hypernetwork personalisation against 13 methods, including tuned gradient boosting and a physics-free neural ODE, for post-meal glucose forecasting. Development used CGMacros; external evaluation used BIG IDEAs and ShanghaiT2DM. All negative results are reported.
 
-Version 1.1. Version 1.1 redraws the article figures in the style of the submitted article; the plotted values and all results are unchanged from version 1.0.
+Version 1.1. It redraws the article figures in the style of the submitted article; the plotted values and all results are unchanged from version 1.0.
 
 ## Authors
 
@@ -53,4 +53,4 @@ The re-run of the reported models and the prediction-interval analyses are descr
 
 ## Citation
 
-Archived on Zenodo; all versions: https://doi.org/10.5281/zenodo.24588241 (version 1.0: https://doi.org/10.5281/zenodo.24588242). See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
+Archived on Zenodo: version 1.1, https://doi.org/10.5281/zenodo.24589987 (all versions: https://doi.org/10.5281/zenodo.24588241; version 1.0: https://doi.org/10.5281/zenodo.24588242). See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
