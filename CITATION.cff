@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below. Please also cite the original datasets (see data/README.md)."
 title: "Postprandial glucose forecasting with a physics-informed neural ODE: code, analysis plans and aggregate results"
 type: software
-version: "1.0"
-doi: "10.5281/zenodo.24588242"
+version: "1.1"
+doi: "10.5281/zenodo.24588241"
 date-released: "2026-11-27"
 license: MIT
 repository-code: "https://github.com/A3301/postprandial-glucose-pinn-node"

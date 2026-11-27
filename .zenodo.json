@@ -1,21 +1,62 @@
 {
   "title": "Postprandial glucose forecasting with a physics-informed neural ODE: code, analysis plans and aggregate results",
   "upload_type": "software",
-  "version": "1.0",
+  "version": "1.1",
   "description": "<p>Code, configurations, frozen analysis plans, experiment log and aggregate results for the article “Does physiology improve postprandial glucose forecasting? A physics-informed neural ODE versus tuned gradient boosting in three cohorts”. A physics-informed neural ordinary differential equation with hypernetwork personalisation is compared with 13 methods, including tuned gradient boosting and a physics-free neural ODE, on CGMacros, BIG IDEAs and ShanghaiT2DM, under a frozen analysis plan with person-level splits and leakage controls. The repository also contains the re-run of the reported models, the prediction-interval analyses and the code of the supplementary analyses. No study data are redistributed; see data/README.md for the original sources.</p>",
   "creators": [
-    {"name": "Yıldız, Ali", "orcid": "0000-0003-3904-6017", "affiliation": "Mersin University"},
-    {"name": "Akdağlı, Ali", "orcid": "0000-0003-3312-992X", "affiliation": "Mersin University"},
-    {"name": "Yanık, Hüseyin", "orcid": "0000-0002-4386-5536", "affiliation": "Mersin University"}
+    {
+      "name": "Yıldız, Ali",
+      "orcid": "0000-0003-3904-6017",
+      "affiliation": "Mersin University"
+    },
+    {
+      "name": "Akdağlı, Ali",
+      "orcid": "0000-0003-3312-992X",
+      "affiliation": "Mersin University"
+    },
+    {
+      "name": "Yanık, Hüseyin",
+      "orcid": "0000-0002-4386-5536",
+      "affiliation": "Mersin University"
+    }
   ],
   "license": "MIT",
   "access_right": "open",
-  "keywords": ["continuous glucose monitoring", "postprandial glucose", "physics-informed machine learning", "neural ordinary differential equations", "hypernetwork", "type 2 diabetes", "external validation"],
-  "related_identifiers": [
-    {"identifier": "10.13026/3z8q-x658", "relation": "references", "scheme": "doi", "resource_type": "dataset"},
-    {"identifier": "10.13026/aw6y-fc44", "relation": "references", "scheme": "doi", "resource_type": "dataset"},
-    {"identifier": "10.6084/m9.figshare.c.6310860", "relation": "references", "scheme": "doi", "resource_type": "dataset"},
-    {"identifier": "10.5281/zenodo.5651217", "relation": "references", "scheme": "doi", "resource_type": "dataset"}
+  "keywords": [
+    "continuous glucose monitoring",
+    "postprandial glucose",
+    "physics-informed machine learning",
+    "neural ordinary differential equations",
+    "hypernetwork",
+    "type 2 diabetes",
+    "external validation"
   ],
-  "language": "eng"
+  "related_identifiers": [
+    {
+      "identifier": "10.13026/3z8q-x658",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.13026/aw6y-fc44",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.6084/m9.figshare.c.6310860",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.5651217",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ],
+  "language": "eng",
+  "notes": "Version 1.1: the article figures are redrawn in the style of the submitted article; the plotted values and all results are unchanged from version 1.0."
 }
