@@ -53,4 +53,4 @@ The re-run of the reported models and the prediction-interval analyses are descr
 
 ## Citation
 
-Archived on Zenodo; all versions: https://doi.org/10.5281/zenodo.24588241 (version 1.1: https://doi.org/10.5281/zenodo.24589987; version 1.0: https://doi.org/10.5281/zenodo.24588242). See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
+Archived on Zenodo: version 1.2, https://doi.org/10.5281/zenodo.24590862 (all versions: https://doi.org/10.5281/zenodo.24588241; version 1.1: https://doi.org/10.5281/zenodo.24589987; version 1.0: https://doi.org/10.5281/zenodo.24588242). See `CITATION.cff`. Please also cite the original datasets (`data/dataset_citations.bib`).
