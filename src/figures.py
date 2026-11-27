@@ -64,7 +64,7 @@ STYLE = {
     "xgb":         dict(c=YELLOW,  m="D", ls=DASH,       label="XGBoost"),
     "lstm":        dict(c=MAGENTA, m="^", ls=DASHDOT,    label="LSTM"),
     "physio_pop":  dict(c=GREEN,   m="X", ls=DASHDOTDOT, label="Physiology only"),
-    "ctxmod":      dict(c=VIOLET,  m="P", ls=SHORT,      label="Context-modulated NODE"),
+    "ctxmod":      dict(c=VIOLET,  m="P", ls=SHORT,      label="Context-modulated neural ODE"),
     "ridge_cgm":   dict(c=RED,     m="h", ls=DOT,        label="Ridge (CGM only)"),
     "persist":     dict(c=GREY,    m="p", ls=DOT,        label="Persistence"),
     "transformer": dict(c=SLATE,   m="<", ls=DASHDOT,    label="Transformer"),
@@ -93,6 +93,16 @@ plt.rcParams.update({
 })
 
 
+def _tif_to_rgb(path):
+    """Springer artwork: RGB, 8 bits per channel. Flatten the alpha channel of the TIFF onto white."""
+    from PIL import Image
+    im = Image.open(path)
+    if im.mode != "RGB":
+        bg = Image.new("RGB", im.size, "white")
+        bg.paste(im, mask=im.getchannel("A") if "A" in im.getbands() else None)
+        bg.save(path, compression="tiff_lzw", dpi=(600, 600))
+
+
 def save(fig, name, out_name=None):
     if fig.get_layout_engine() is None:
         fig.tight_layout()
@@ -103,11 +113,18 @@ def save(fig, name, out_name=None):
         fig.savefig(OUT / f"{out_name}.png", dpi=300)
         fig.savefig(OUT / f"{out_name}.pdf", metadata={"CreationDate": None})
         fig.savefig(OUT / f"{out_name}.tif", dpi=600, pil_kwargs={"compression": "tiff_lzw"})
+        _tif_to_rgb(OUT / f"{out_name}.tif")
     plt.close(fig)
 
 
 def _letter(ax, k, x=-0.02, y=1.0):
     ax.text(x, y, "abcdefgh"[k], transform=ax.transAxes, fontsize=10, fontweight="bold", va="bottom", ha="right")
+
+
+def _panel_label(ax, k, xlabel=""):
+    """Panel letter "a)", "b)", ... centred below the panel, on its own line under the x-axis label. It is part of
+    the axis label, so the layout engine reserves space for it and nothing overlaps."""
+    ax.set_xlabel((xlabel or " ") + "\n" + rf"$\mathbf{{{'abcdefgh'[k]})}}$", linespacing=1.7)
 
 
 def _errbar(ax, x, y, lo, hi, m, *, horizontal=False, line=True, hollow=None, label=None, **kw):
@@ -261,7 +278,8 @@ def fig3(w):
     from methcomp import clarke, clarkezones, parkes, parkeszones
     grids = (("Clarke", clarke, lambda a, b: clarkezones(a, b, "mgdl"), 400),
              ("Parkes (type 1)", lambda *a, **k: parkes(1, *a, **k), lambda a, b: parkeszones(1, a, b, "mgdl"), 550))
-    fig, ax = plt.subplots(2, 2, figsize=(W, 6.6), layout="constrained")
+    fig, ax = plt.subplots(2, 2, figsize=(W, 7.0), layout="constrained")
+    hbs = {}
     for c, m in enumerate(["full", "catboost"]):
         P = np.load(PRED / f"{m}__S1.npz")["pred"]
         ok = w.tgt_mask[:, 11] & ~np.isnan(P[:, 11])
@@ -293,18 +311,22 @@ def fig3(w):
             for sp in a.spines.values():
                 sp.set_visible(True); sp.set_linewidth(0.7)
             a.set_title("  ".join(f"{L} {v:.1f}" for L, v in zip("ABCDE", pct)) + " %", fontsize=7.8, color=INK2)
-            _letter(a, 2 * r + c, x=-0.16, y=1.02)
+            _panel_label(a, 2 * r + c, "Reference glucose (mg/dL)")
+            hbs.setdefault(c, []).append(hb)
             if c == 0:
                 a.set_ylabel(f"{gname}\nPredicted glucose (mg/dL)")
             if r == 0:
                 a.annotate(STYLE[m]["label"], xy=(0.5, 1), xycoords="axes fraction", xytext=(0, 16),
                            textcoords="offset points", ha="center", va="bottom", fontsize=9.5, fontweight="bold",
                            color=STYLE[m]["c"])
-            if r == 1:
-                cb = fig.colorbar(hb, ax=a, location="bottom", shrink=0.55, pad=0.02, aspect=28)
-                cb.set_label("Pairs per hexagon", fontsize=7.5)
-                cb.ax.tick_params(labelsize=7, length=2)
-                cb.outline.set_linewidth(0.5)
+    for c in (0, 1):                       # one colour scale per model column, shared by its two grids
+        vmax = max(float(h.get_array().max()) for h in hbs[c])
+        for h in hbs[c]:
+            h.set_clim(-2, vmax)
+        cb = fig.colorbar(hbs[c][1], ax=[ax[0, c], ax[1, c]], location="bottom", shrink=0.55, pad=0.015, aspect=28)
+        cb.set_label("Pairs per hexagon", fontsize=7.5)
+        cb.ax.tick_params(labelsize=7, length=2)
+        cb.outline.set_linewidth(0.5)
     save(fig, "fig3_error_grids_60min", "Fig3")
 
 
@@ -467,7 +489,7 @@ def fig7(w, pin=True, name="fig7_example_meals", out_name="Fig4"):
                zorder=6)
         a.axvline(0, color=INK2, lw=0.7, zorder=1)
         a.set_title(f"{groups[g]}\n{r.carbs:.0f} g carbohydrate", linespacing=1.4)
-        _letter(a, k, x=-0.04, y=1.13)
+        _panel_label(a, k, "Time from meal (min)" if k == 1 else "")
         a.set_xticks([-180, -120, -60, 0, 60, 120])
         a.set_xlim(-180, 126)
         a.grid(axis="y", color="#e3e3e0", lw=0.6)
@@ -476,7 +498,6 @@ def fig7(w, pin=True, name="fig7_example_meals", out_name="Fig4"):
         print(f"Fig. 4 panel {'abc'[k]}: {g}, person {r.sid}, {r.carbs:.0f} g carbs, {r.fat:.0f} g fat, "
               f"{r.protein:.0f} g protein; Gb {pp.Gb:.0f} mg/dL, p1 {pp.p1:.3f}/min, kabs {pp.kabs:.3f}/min")
     ax[0].set_ylabel("Glucose (mg/dL)")
-    ax[1].set_xlabel("Time from meal (min)")
     h, lab = ax[0].get_legend_handles_labels()
     order = [lab.index(x) for x in ("CGM before the meal", "Observed CGM after the meal", "Physiology only",
                                     "Proposed", "Proposed, 80 % pointwise conformal interval", "CatBoost")]
@@ -495,9 +516,8 @@ def fig8():
         _horizon_panel(a, T[T.population == pop], sel, step=1.6)
         n = T[(T.population == pop) & (T.horizon == 60)].iloc[0]
         a.set_title(f"{title}\n{int(n.n_persons)} participants, {int(n.n_windows):,} windows", linespacing=1.4)
-        _letter(a, k, x=-0.04, y=1.12)
+        _panel_label(a, k, "Horizon after meal (min)" if k == 1 else "")
     ax[0].set_ylabel("RMSE (mg/dL)")
-    ax[1].set_xlabel("Horizon after meal (min)")
     h, lab = ax[0].get_legend_handles_labels()
     fig.legend(h, lab, loc="outside lower center", ncol=4, handlelength=2.8, columnspacing=1.4)
     save(fig, "fig8_s4_external", "Fig8")
